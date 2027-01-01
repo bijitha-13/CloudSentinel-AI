@@ -1,0 +1,19 @@
+{
+    "resource_changes":  [
+                             {
+                                 "change":  {
+                                                "actions":  [
+                                                                "create"
+                                                            ],
+                                                "after":  {
+                                                              "source_ranges":  [
+                                                                                    "0.0.0.0/0"
+                                                                                ],
+                                                              "direction":  "INGRESS"
+                                                          }
+                                            },
+                                 "type":  "google_compute_firewall",
+                                 "address":  "google_compute_firewall.test_public_ingress"
+                             }
+                         ]
+}

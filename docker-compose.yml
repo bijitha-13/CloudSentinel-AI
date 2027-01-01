@@ -1,0 +1,75 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    container_name: cloudsentinel-api
+    env_file:
+      - .env
+    environment:
+      GOOGLE_CLOUD_PROJECT: ${GOOGLE_CLOUD_PROJECT:?Set GOOGLE_CLOUD_PROJECT in .env}
+      RAG_WORKER_URL: http://rag-worker:8001
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./reports:/app/reports:ro
+      - ./remediation:/app/remediation
+      - auth_data:/app/data/auth
+    depends_on:
+      rag-worker:
+        condition: service_healthy
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  rag-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.rag
+    container_name: cloudsentinel-rag-worker
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434/api/generate
+      OLLAMA_MODEL: qwen2.5:1.5b
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./knowledge_base/processed/chroma_db:/app/knowledge_base/processed/chroma_db
+      - ./knowledge_base/processed/embeddings/embedding_manifest.json:/app/knowledge_base/processed/embeddings/embedding_manifest.json:ro
+      - huggingface_cache:/root/.cache/huggingface    
+    expose:
+      - "8001"
+    restart: unless-stopped
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    container_name: cloudsentinel-dashboard
+    environment:
+      CLOUDSENTINEL_API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8503:8503"
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  auth_data:
+  huggingface_cache:

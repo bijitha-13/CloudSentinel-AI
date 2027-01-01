@@ -1,0 +1,99 @@
+# Python environments
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Authentication database and local databases
+data/auth/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local application data and discovered cloud inventory
+data/
+
+# Generated security and assessment reports
+reports/
+
+# Local vector databases
+knowledge_base/processed/chroma_db/
+knowledge_base/processed/chroma_test/
+
+# Backup and temporary files
+*.bak
+*.backup
+*.tmp
+
+# Application logs
+*.log
+
+# Original knowledge-base documents
+knowledge_base/raw/
+
+# Generated knowledge-base processing artifacts
+knowledge_base/processed/
+
+# Python cache inside knowledge base
+knowledge_base/**/__pycache__/
+
+# Historical and temporary source backups
+*.phase814_backup
+*.phase814_prompt_backup
+# Historical source backup scripts
+/check_public_bucket_access_backup.py
+/store_discovered_assets_backup.py
+
+
+# Local Terraform files and generated plans
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/*.tf.preconfig.bak
+policies/terraform_plan*.json
+
+# Generated remediation evidence
+remediation/configuration_change_proposals.json
+remediation/execution_dry_run_report.json
+remediation/firewall_before_remediation.json
+remediation/firewall_after_remediation.json
+remediation/remediation_history.json
+
+# Public repository safety exclusions
+*.preconfig.bak
+*.before_duplicate_fix.bak
+.env
+.env.*
+!.env.example
+data/
+reports/
+cloudsentinel.log
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+
+# Local remediation execution and approval evidence
+remediation/api_verification_records.json
+remediation/approval_decisions.json
+remediation/approval_workflow_test.json

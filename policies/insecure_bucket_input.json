@@ -1,0 +1,5 @@
+{
+  "uniform_bucket_level_access": false,
+  "public_access_prevention": "inherited",
+  "versioning": false
+}

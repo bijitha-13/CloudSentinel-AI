@@ -1,0 +1,91 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/credentials.json
+**/service-account*.json
+
+# Python environments and caches
+.venv/
+.venv-*/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local authentication data
+data/auth/
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+
+# Git and editor files
+.git/
+.vscode/
+.idea/
+
+# Local Chroma test database
+knowledge_base/processed/chroma_test/
+
+# Temporary and backup files
+*.bak
+*.tmp
+
+# Existing Chroma database (mounted separately)
+knowledge_base/processed/chroma_db/
+
+# Original knowledge-base documents
+knowledge_base/raw/
+
+# Generated knowledge-base processing artifacts
+knowledge_base/processed/
+
+# Python cache inside knowledge base
+knowledge_base/**/__pycache__/
+
+# Historical and temporary source backups
+*.phase814_backup
+*.phase814_prompt_backup
+*backup*
+
+
+# Local cloud inventory and generated reports
+data/
+reports/
+
+# Terraform cache, plans, and generated evidence
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+policies/terraform_plan*.json
+
+# Generated remediation evidence
+remediation/configuration_change_proposals.json
+remediation/execution_dry_run_report.json
+remediation/firewall_before_remediation.json
+remediation/firewall_after_remediation.json
+remediation/remediation_history.json
+
+# Public build-context safety exclusions
+*.bak
+*.backup
+*.preconfig.bak
+*.before_duplicate_fix.bak
+.env
+.env.*
+!.env.example
+data/
+reports/
+cloudsentinel.log
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+terraform/terraform.tfvars
+terraform/*.auto.tfvars

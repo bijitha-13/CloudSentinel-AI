@@ -1,0 +1,85 @@
+﻿{
+  "project": "CloudSentinel AI",
+  "phase": "9.2",
+  "workflow_name": "Approval-Based Cloud Security Remediation",
+  "execution_policy": {
+    "automatic_execution": false,
+    "human_approval_required": true,
+    "test_environment_required": true,
+    "production_execution_enabled": false,
+    "llm_recommendations_are_advisory": true
+  },
+  "statuses": [
+    "DETECTED",
+    "RECOMMENDATION_READY",
+    "PENDING_APPROVAL",
+    "APPROVED",
+    "REJECTED",
+    "EXECUTION_IN_PROGRESS",
+    "EXECUTED",
+    "VERIFICATION_PASSED",
+    "VERIFICATION_FAILED",
+    "ROLLED_BACK"
+  ],
+  "workflow_stages": [
+    {
+      "stage": 1,
+      "name": "Finding Detection",
+      "action": "Load an existing security finding",
+      "requires_approval": false
+    },
+    {
+      "stage": 2,
+      "name": "Recommendation",
+      "action": "Generate a proposed secure configuration change",
+      "requires_approval": false
+    },
+    {
+      "stage": 3,
+      "name": "Review",
+      "action": "Validate evidence, impact and rollback plan",
+      "requires_approval": false
+    },
+    {
+      "stage": 4,
+      "name": "Human Approval",
+      "action": "Approve or reject the proposed change",
+      "requires_approval": true
+    },
+    {
+      "stage": 5,
+      "name": "Execution",
+      "action": "Apply approved changes in a test environment",
+      "requires_approval": true
+    },
+    {
+      "stage": 6,
+      "name": "Verification",
+      "action": "Reassess the affected security configuration",
+      "requires_approval": false
+    },
+    {
+      "stage": 7,
+      "name": "Audit",
+      "action": "Record approval, execution and verification results",
+      "requires_approval": false
+    }
+  ],
+  "supported_resource_types": [
+    "GCP_FIREWALL_RULE",
+    "GCP_IAM_POLICY",
+    "GCP_STORAGE_BUCKET"
+  ],
+  "audit_requirements": [
+    "finding_id",
+    "resource",
+    "original_configuration",
+    "proposed_configuration",
+    "approval_status",
+    "approved_by",
+    "approval_timestamp",
+    "execution_status",
+    "verification_status",
+    "rollback_status"
+  ]
+}
